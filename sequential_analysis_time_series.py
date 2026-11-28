@@ -8,13 +8,14 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import signalplot
 import yaml
 from scipy.signal import find_peaks, savgol_filter
 from sklearn.ensemble import IsolationForest, RandomForestClassifier
 from sklearn.metrics import accuracy_score, roc_auc_score
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 
 def load_config(config_path=None):
@@ -31,7 +32,6 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(
 logger = logging.getLogger(__name__)
 config = load_config()
 np.random.seed(config.get("data", {}).get("seed", 42))
-signalplot.apply(font_family=config.get("output", {}).get("font_family", "serif"))
 
 
 def dtw_distance(seq1: np.ndarray, seq2: np.ndarray) -> float:
@@ -84,7 +84,7 @@ def analyze_golf_swing(plot: bool = False):
         )
         axes[1].set_xticklabels(["Pro vs Pro", "Pro vs Amateur"])
         axes[1].set_ylabel("DTW Distance")
-        signalplot.save("sequential_golf_swing.png")
+        plt.savefig("sequential_golf_swing.png")
 
     logger.info(f"Golf Swing DTW: {dtw_distance(pro_sm, amateur_sm):.0f}")
 
@@ -152,7 +152,7 @@ def analyze_wine_spectra(plot: bool = False):
         axes[1].set_yticklabels(feat_imp.index)
         axes[1].set_xlabel("Importance")
         axes[1].invert_yaxis()
-        signalplot.save("sequential_wine_spectra.png")
+        plt.savefig("sequential_wine_spectra.png")
 
     logger.info(f"Wine Classification Acc: {acc:.3f}, AUC: {auc:.3f}")
 
@@ -203,7 +203,7 @@ def analyze_chess_sequences(plot: bool = False):
         axes[1].set_yticks(range(len(feat_imp)))
         axes[1].set_yticklabels(feat_imp.index)
         axes[1].set_xlabel("Importance")
-        signalplot.save("sequential_chess_moves.png")
+        plt.savefig("sequential_chess_moves.png")
 
     logger.info(f"Chess Move Prediction Acc: {acc:.3f}")
 
@@ -264,7 +264,7 @@ def analyze_protein_structure(plot: bool = False):
         axes[1].set_yticks(range(len(feat_imp)))
         axes[1].set_yticklabels(feat_imp.index)
         axes[1].set_xlabel("Importance")
-        signalplot.save("sequential_protein_structure.png")
+        plt.savefig("sequential_protein_structure.png")
 
     logger.info(f"Protein Structure Acc: {acc:.3f}")
 
@@ -348,7 +348,7 @@ def analyze_industrial_process(plot: bool = False):
                 ax.set_ylabel("Sensor Value")
                 ax.legend(frameon=False, loc="upper right", fontsize=8)
 
-        signalplot.save("sequential_industrial_process.png")
+        plt.savefig("sequential_industrial_process.png")
 
     logger.info(f"Anomaly Detection Acc: {acc:.3f}, Prec: {prec:.3f}, Rec: {rec:.3f}")
 
